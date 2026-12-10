@@ -1,0 +1,402 @@
+<title>Урок 6 · Трафарет и линии</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Dirt&family=Oswald:wght@600;700&family=Unbounded:wght@500;700&family=Manrope:wght@500;700;800&display=swap">
+<style>
+/* Style of the ink.quisition gift certificate: sky-blue airbrush, orange grunge lettering with white glow, glossy white stickers, orange starburst */
+:root{
+  --page:#cfe6fa;        /* page around the slide */
+  --sky:#1f86e0;         /* airbrush blue */
+  --sky-2:#5fb0f0;       /* light blue */
+  --mist:#eaf6ff;        /* whitish glow */
+  --orange:#ff6a13;      /* headline orange */
+  --orange-2:#ff8a2a;
+  --ice:#9fd3f5;         /* star blue on orange */
+  --ink:#121212;         /* sticker text */
+  --paper:#ffffff;       /* sticker */
+  --muted:#4a5a6a;
+  --grunge:"Rubik Dirt","Manrope",sans-serif;
+  --cond:"Oswald","Arial Narrow",sans-serif;
+  --wide:"Unbounded","Manrope",sans-serif;
+  --body:"Manrope","Helvetica Neue",Arial,sans-serif;
+  --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  --scratch:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 400' stroke='white' stroke-width='.6' opacity='.7'%3E%3Cpath d='M10 60L180 20M40 300L390 210M120 390L300 330M0 180L90 150M220 120L400 60M60 240L160 220M250 380L380 300M300 160L360 140'/%3E%3C/svg%3E");
+  --star:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon fill='%239fd3f5' points='50.0,0.0 58.0,30.6 85.4,14.6 69.4,42.0 100.0,50.0 69.4,58.0 85.4,85.4 58.0,69.4 50.0,100.0 42.0,69.4 14.6,85.4 30.6,58.0 0.0,50.0 30.6,42.0 14.6,14.6 42.0,30.6'/%3E%3C/svg%3E");
+  --star-blue:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpolygon fill='%231f86e0' points='50.0,0.0 58.0,30.6 85.4,14.6 69.4,42.0 100.0,50.0 69.4,58.0 85.4,85.4 58.0,69.4 50.0,100.0 42.0,69.4 14.6,85.4 30.6,58.0 0.0,50.0 30.6,42.0 14.6,14.6 42.0,30.6'/%3E%3C/svg%3E");
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--page:#0d1b2a}}
+:root[data-theme="dark"]{--page:#0d1b2a}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--page);color:var(--ink);font-family:var(--body);display:flex;flex-direction:column;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:16px}
+.deck{flex:1;display:flex;align-items:center;justify-content:center;min-height:0}
+.stage{width:min(100%,calc((100vh - 110px)*16/9));container-type:inline-size;aspect-ratio:16/9;max-width:100%;position:relative}
+
+/* ---------- slide surfaces ---------- */
+.slide{position:absolute;inset:0;overflow:hidden;padding:4.6cqw 6cqw;display:flex;flex-direction:column;gap:1.8cqw;border-radius:1.2cqw;
+  background:
+    radial-gradient(ellipse 55% 45% at 50% 30%,var(--mist) 0,rgba(234,246,255,.85) 35%,transparent 70%),
+    radial-gradient(ellipse 30% 60% at 8% 90%,var(--sky) 0,transparent 70%),
+    radial-gradient(ellipse 35% 40% at 95% 80%,var(--sky) 0,transparent 70%),
+    radial-gradient(ellipse 25% 35% at 90% 10%,var(--sky-2) 0,transparent 75%),
+    linear-gradient(160deg,#bfe2fb 0,#8cc8f3 60%,#5aa9ea 100%);
+  opacity:0;visibility:hidden;transition:opacity .35s ease;isolation:isolate}
+.slide.on{opacity:1;visibility:visible}
+@media (prefers-reduced-motion:reduce){.slide{transition:none}}
+/* halftone dots in the lower-left corner + blurred star like on the certificate */
+.slide::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(circle,rgba(31,134,224,.55) .18cqw,transparent .24cqw) 0 0/.9cqw .9cqw;
+  -webkit-mask-image:radial-gradient(ellipse 45% 55% at 0% 100%,#000 0,transparent 70%);mask-image:radial-gradient(ellipse 45% 55% at 0% 100%,#000 0,transparent 70%)}
+.slide::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:var(--noise),var(--scratch);background-size:300px,60cqw;opacity:.28;mix-blend-mode:screen}
+.blurstar{position:absolute;z-index:-1;width:34cqw;aspect-ratio:1;background:var(--star-blue) center/contain no-repeat;filter:blur(.7cqw);opacity:.55;right:-8cqw;bottom:-12cqw;transform:rotate(12deg);pointer-events:none}
+.slide.hot{background:
+    radial-gradient(ellipse 40% 30% at 20% 85%,var(--orange-2) 0,transparent 70%),
+    linear-gradient(180deg,#ff7a1e,var(--orange) 70%,#f25f0c)}
+.slide.hot::before{background:var(--star) center 42%/86cqw no-repeat;-webkit-mask-image:none;mask-image:none;filter:blur(.15cqw)}
+.slide.hot .drips{position:absolute;inset:auto 0 0 0;height:30%;z-index:-1;opacity:.35;
+  background:repeating-linear-gradient(90deg,transparent 0 7cqw,rgba(255,180,120,.6) 7cqw 7.6cqw,transparent 7.6cqw 13cqw)}
+
+/* ---------- type ---------- */
+.eyebrow{font-family:var(--wide);font-size:1.15cqw;letter-spacing:.16em;text-transform:uppercase;color:var(--sky);font-weight:700;
+  text-shadow:0 0 .6cqw #fff,0 0 .6cqw #fff}
+h1,h2{font-family:var(--grunge);font-weight:400;margin:0;line-height:.98;text-wrap:balance;color:var(--orange);
+  text-shadow:0 0 .5cqw #fff,0 0 1.2cqw #fff,0 0 2.4cqw rgba(255,255,255,.9)}
+h1{font-size:8.2cqw;text-transform:lowercase}
+h2{font-size:4.1cqw;text-transform:lowercase}
+h1 em,h2 em{font-style:normal;color:var(--sky)}
+p,li{font-size:1.85cqw;line-height:1.42;margin:0}
+.note{font-size:1.65cqw;color:var(--ink);background:rgba(255,255,255,.75);border-radius:1cqw;padding:.8cqw 1.4cqw;align-self:flex-start;font-weight:500}
+ul,ol{margin:0;padding-left:2.2cqw;display:flex;flex-direction:column;gap:.7cqw}
+li::marker{color:var(--orange);font-weight:800}
+
+/* ---------- stickers ---------- */
+.grid{display:grid;gap:1.8cqw;flex:1;min-height:0;align-content:start}
+.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.cell,.panel{background:var(--paper);border-radius:1.6cqw;padding:1.4cqw 1.6cqw;display:flex;flex-direction:column;gap:.6cqw;min-width:0;
+  box-shadow:0 0 0 .35cqw #fff,0 .5cqw 1.4cqw rgba(10,60,120,.28);position:relative}
+.cell:nth-child(odd){transform:rotate(-.6deg)}.cell:nth-child(even){transform:rotate(.5deg)}
+.cell h3,.panel h3{font-family:var(--cond);font-weight:700;font-size:2.6cqw;line-height:1.05;margin:0;text-transform:uppercase;letter-spacing:.01em}
+.cell p,.panel p,.panel li,.cell li{font-size:1.72cqw}
+.tag{display:inline-block;font-family:var(--wide);font-weight:700;font-size:.95cqw;letter-spacing:.06em;text-transform:uppercase;padding:.35cqw .9cqw;border-radius:99px;background:var(--orange);color:#fff;align-self:flex-start}
+.tag.no{background:var(--ink)}
+.tag.blue{background:var(--sky)}
+.warn{background:var(--ink);color:#fff;border-radius:1.2cqw;padding:1cqw 1.6cqw;font-weight:700;font-size:1.65cqw}
+.warn b{color:var(--orange-2)}
+.steps{counter-reset:s;list-style:none;padding:0;gap:.8cqw}
+.steps li{counter-increment:s;display:grid;grid-template-columns:3cqw 1fr;align-items:start;gap:.4cqw}
+.steps li::before{content:counter(s);font-family:var(--cond);font-weight:700;font-size:1.6cqw;color:#fff;background:var(--orange);width:2.5cqw;height:2.5cqw;border-radius:50%;display:grid;place-items:center;margin-top:.05cqw}
+.sticker{position:absolute;z-index:3;filter:drop-shadow(0 .5cqw .8cqw rgba(0,0,0,.25));pointer-events:none}
+.label{background:#fff;border-radius:1.6cqw;padding:.6cqw 1.8cqw;font-family:var(--cond);font-weight:700;text-transform:uppercase;color:var(--ink);line-height:.95;
+  box-shadow:inset 0 .3cqw 0 rgba(255,255,255,.9),0 .5cqw 1.2cqw rgba(0,0,0,.25)}
+
+/* ---------- cover ---------- */
+.cover{justify-content:flex-end;align-items:flex-start;gap:1.4cqw;padding-bottom:4cqw}
+.cover .face{width:30cqw;left:50%;top:3%;transform:translateX(-50%) rotate(-4deg)}
+.cover .wm{padding:.5cqw 1.2cqw}.cover .wm img{height:4cqw;display:block}
+.cover .title{font-size:7.4cqw;letter-spacing:-.01em}
+.cover .row{display:flex;gap:1.4cqw;align-items:stretch;flex-wrap:wrap}
+.cover .small{font-size:1.9cqw;padding:.9cqw 1.6cqw;display:flex;align-items:center}
+.cover .sub{font-family:var(--wide);font-size:1.25cqw;color:#fff;letter-spacing:.08em;text-transform:uppercase;font-weight:700;text-shadow:0 .2cqw .6cqw rgba(0,0,0,.25)}
+.cover .cart{width:10cqw;right:6cqw;top:8cqw;transform:rotate(8deg)}
+
+/* ---------- map ---------- */
+.weeks{display:grid;grid-template-columns:repeat(5,1fr);gap:1.4cqw;flex:1;align-content:start}
+.week{background:#fff;border-radius:1.4cqw;padding:1.2cqw;display:flex;flex-direction:column;gap:.55cqw;min-width:0;box-shadow:0 .5cqw 1.2cqw rgba(10,60,120,.22)}
+.week b{font-family:var(--cond);font-size:1.95cqw;text-transform:uppercase;color:var(--sky)}
+.week span{font-size:1.55cqw;line-height:1.35}
+.week span.now{background:var(--orange);color:#fff;font-weight:800;border-radius:.6cqw;padding:.3cqw .6cqw}
+.week.final{background:var(--ink);color:#fff}.week.final b{color:var(--orange-2)}
+
+/* ---------- styles with photos ---------- */
+.styles{display:grid;gap:1.6cqw;flex:none}
+.s6{grid-template-columns:1fr 1.4fr}.s6 .pics{height:23cqw}
+.g2w{grid-template-columns:1.25fr 1fr}
+.fine{font-size:1.2cqw!important;color:var(--muted);margin-top:auto!important}
+.s5{grid-template-columns:1.25fr 1fr}
+.sgroup{display:flex;flex-direction:column;gap:.8cqw;min-height:0}
+.sgroup .head{display:flex;align-items:baseline;gap:1cqw;flex-wrap:wrap}
+.sgroup .head .label{font-size:2.1cqw;transform:rotate(-1.5deg)}
+.sgroup .head p{font-size:1.45cqw;font-weight:600;background:rgba(255,255,255,.75);border-radius:.8cqw;padding:.3cqw .8cqw}
+.pics{display:flex;gap:1.1cqw;height:27cqw;flex:none}
+.pic{margin:0;background:#fff;padding:.5cqw;border-radius:1cqw;box-shadow:0 .6cqw 1.4cqw rgba(10,60,120,.3);flex:1;min-width:0;height:100%}
+.pic img{width:100%;height:100%;object-fit:cover;border-radius:.6cqw;display:block}
+.pic:nth-child(1){transform:rotate(-2deg)}.pic:nth-child(2){transform:rotate(1.5deg)}.pic:nth-child(3){transform:rotate(-1deg)}
+
+/* ---------- zones ---------- */
+.zones{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6cqw;flex:1;align-content:start}
+.zone{background:#fff;border-radius:1.6cqw;padding:1.4cqw;display:flex;flex-direction:column;gap:.6cqw;box-shadow:0 .5cqw 1.2cqw rgba(10,60,120,.25)}
+.zone.dirty{background:var(--orange);color:#fff}
+.zone.out{background:var(--ink);color:#fff}
+.zone h3{font-family:var(--grunge);font-weight:400;font-size:3cqw;margin:0;text-transform:lowercase}
+.zone p{font-size:1.75cqw}
+
+.foot{position:absolute;left:6cqw;right:6cqw;bottom:2cqw;display:flex;justify-content:space-between;font-family:var(--wide);font-size:.95cqw;letter-spacing:.14em;text-transform:uppercase;color:#fff;font-weight:700;text-shadow:0 .1cqw .4cqw rgba(0,40,90,.45)}
+.wink{width:12cqw;right:3.5cqw;top:3cqw;transform:rotate(10deg)}
+.wink.low{top:auto;bottom:3cqw;right:4cqw}
+
+/* ---------- nav ---------- */
+.bar{display:flex;align-items:center;justify-content:center;gap:16px;padding-top:12px}
+.bar button{font:800 16px var(--body);color:#fff;background:var(--orange);border:0;border-radius:99px;padding:9px 20px;cursor:pointer;min-width:48px;box-shadow:0 3px 0 #c94d05}
+.bar button:hover{background:var(--orange-2)}
+.bar button:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
+.bar output{font:700 14px var(--wide);color:var(--sky);font-variant-numeric:tabular-nums;min-width:64px;text-align:center}
+
+@media (max-aspect-ratio:1/1){
+  .deck{align-items:stretch}
+  .stage{width:100%;aspect-ratio:auto;height:100%}
+  .slide{overflow-y:auto;padding:10cqw 6cqw 14cqw;gap:4cqw;border-radius:3cqw}
+  .slide::after{position:fixed}
+  .eyebrow{font-size:2.8cqw}
+  h1{font-size:15cqw}h2{font-size:8.6cqw}
+  p,li,.cell p,.panel p,.panel li,.cell li,.zone p{font-size:4cqw}
+  .note{font-size:3.8cqw;padding:2cqw 3cqw;border-radius:2.4cqw}
+  .cell,.panel,.zone,.week{border-radius:3.4cqw;padding:3.4cqw 3.8cqw;gap:1.6cqw}
+  .cell h3,.panel h3{font-size:5.6cqw}.zone h3{font-size:7cqw}
+  .tag{font-size:2.4cqw;padding:.8cqw 2cqw}
+  .warn{font-size:3.8cqw;padding:3cqw 3.6cqw;border-radius:3cqw}
+  .g2,.g3,.g4,.g2w,.zones,.s5,.s6{grid-template-columns:1fr}.s6 .pics{height:56cqw}.fine{font-size:3cqw!important}.weeks{grid-template-columns:1fr 1fr}
+  .grid,.weeks,.zones,.styles{flex:none;gap:4cqw}
+  .week b{font-size:4.4cqw}.week span{font-size:3.5cqw}.week span.now{border-radius:1.4cqw;padding:.8cqw 1.4cqw}
+  ul,ol{padding-left:5cqw;gap:2cqw}.steps{padding:0;gap:2.4cqw}
+  .steps li{grid-template-columns:8cqw 1fr}.steps li::before{width:6cqw;height:6cqw;font-size:3.6cqw}
+  .cover{justify-content:flex-end;min-height:100%}
+  .cover .face{width:62cqw;top:8cqw}.cover .wm img{height:8cqw}.cover .cart{width:20cqw;right:5cqw;top:60cqw}
+  .cover .title{font-size:11cqw}.cover .small{font-size:4.2cqw;padding:2cqw 3cqw}.cover .sub{font-size:2.8cqw}
+  .label{border-radius:3cqw;padding:1.4cqw 3.4cqw}
+  .sgroup .head .label{font-size:5.4cqw}.sgroup .head p{font-size:3.6cqw;padding:1cqw 2cqw}
+  .pics{gap:2.4cqw;height:56cqw}.pic{padding:1.2cqw;border-radius:2.4cqw}.pic img{border-radius:1.6cqw}
+  .wink,.wink.low{width:22cqw;top:4cqw;right:4cqw;bottom:auto}
+  .blurstar{width:70cqw}
+  .foot{position:static;margin-top:auto;font-size:2.4cqw;gap:4cqw}
+}
+</style>
+
+<div class="deck">
+<div class="stage" id="stage">
+
+<section class="slide hot cover on" aria-label="Обложка">
+  <div class="drips"></div>
+  <img class="sticker face" src="{{logo}}" alt="Логотип ink.quisition">
+  <img class="sticker cart" src="{{cartridge}}" alt="">
+  <span class="sub">базовый курс татуировки · урок 6 из 13</span>
+  <div class="label title">Трафарет и линии</div>
+  <div class="row">
+    <div class="label small wm"><img src="{{wordmark}}" alt="INK.QUISITION"></div>
+    <div class="label small">Твой эскиз переезжает на кожу</div>
+  </div>
+</section>
+
+<section class="slide" aria-label="Сегодня">
+  <span class="eyebrow">сегодня</span>
+  <h2>что ты будешь <em>уметь</em> к концу занятия</h2>
+  <div class="panel" style="flex:none">
+    <ul>
+      <li>Печатать трафарет на термопринтере.</li>
+      <li>Переводить трафарет на синтетику и на руку ровно.</li>
+      <li>Учитывать изгиб, позу и симметрию.</li>
+      <li>Стирать и переставлять кривой трафарет.</li>
+      <li>Вести линию по трафарету, не размазывая его.</li>
+      <li>Обвести фрагмент своего эскиза.</li>
+    </ul>
+  </div>
+  <p class="note">Полный контур своего эскиза — на уроке 7.</p>
+  <img class="sticker wink low" src="{{wink}}" alt="">
+  <div class="blurstar"></div>
+</section>
+
+<section class="slide" aria-label="Термопринтер и бумага">
+  <span class="eyebrow">трафарет</span>
+  <h2>принтер и <em>бумага</em></h2>
+  <div class="grid g2">
+    <div class="panel">
+      <h3>Трансферная бумага</h3>
+      <ol class="steps">
+        <li><p>Верхний белый лист — на нём рисунок.</p></li>
+        <li><p>Тонкая прослойка — убираем.</p></li>
+        <li><p>Фиолетовый «копировальный» слой.</p></li>
+        <li><p>Нижний защитный лист.</p></li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3>Печать</h3>
+      <ul>
+        <li>Термопринтер печатает теплом, без краски.</li>
+        <li>В трафарет — только чистая чёрная линия. Без теней и серого.</li>
+        <li>Первый раз — тестовая печать: проверь надписи и не нужно ли отражение.</li>
+        <li>Нет принтера — обводим вручную трафаретной ручкой.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="blurstar"></div>
+</section>
+
+<section class="slide" aria-label="Как перевести трафарет">
+  <span class="eyebrow">трафарет</span>
+  <h2>как <em>перевести</em></h2>
+  <div class="grid g2">
+    <div class="panel">
+      <ol class="steps">
+        <li><p>Вырезать трафарет с полями 1–2 см.</p></li>
+        <li><p>Гель тонким слоем на чистую сухую кожу.</p></li>
+        <li><p>Приложить <b>одним движением</b>, не двигать.</p></li>
+        <li><p>Разгладить от центра к краям, 10–20 секунд.</p></li>
+        <li><p>Снять плавно за край.</p></li>
+        <li><p><b>Дать высохнуть</b> — по инструкции геля.</p></li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3>Гель</h3>
+      <p><span class="tag blue">так</span> тонкий слой, одноразовый аппликатор или шпатель.</p>
+      <p><span class="tag no">не так</span> пальцами из бутылки — это нарушение гигиены.</p>
+      <p>Много геля — трафарет «плывёт». Мало — не отпечатается.</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" aria-label="Поза, изгибы, симметрия">
+  <span class="eyebrow">посадка</span>
+  <h2>поза, изгибы, <em>симметрия</em></h2>
+  <div class="grid g4">
+    <div class="cell"><h3>Поза</h3><p>Человек стоит или сидит естественно. В согнутой руке трафарет «поедет».</p></div>
+    <div class="cell"><h3>Изгибы</h3><p>На плече и икре трафарет можно надрезать по краям, чтобы лёг без складок.</p></div>
+    <div class="cell"><h3>Симметрия</h3><p>Ориентиры тела: позвоночник, середина руки, косточки. Зеркало.</p></div>
+    <div class="cell"><h3>Клиент</h3><p>Смотрит в зеркало и говорит «да» до начала работы.</p></div>
+  </div>
+  <img class="sticker" src="{{cartridge}}" alt="" style="width:10cqw;right:4cqw;bottom:2.5cqw;transform:rotate(-20deg)">
+  <div class="blurstar"></div>
+</section>
+
+<section class="slide" aria-label="Стереть и переставить">
+  <span class="eyebrow">ошибка</span>
+  <h2>стереть и <em>переставить</em></h2>
+  <div class="grid g3">
+    <div class="cell" style="background:var(--ink);color:#fff"><h3 style="color:var(--orange-2)">Не дорисовываем</h3><p>Кривой трафарет не правим ручкой.</p></div>
+    <div class="cell"><h3>Стираем</h3><p>Спиртом или средством для снятия трафарета. Кожа чистая и сухая, гель заново.</p></div>
+    <div class="cell"><h3>С 1–2 попытки</h3><p>Переставлять можно, но кожа клиента раздражается.</p></div>
+  </div>
+  <div class="blurstar"></div>
+</section>
+
+<section class="slide" aria-label="Практика 1">
+  <span class="eyebrow">практика 1</span>
+  <h2>перевод <em>трафарета</em></h2>
+  <div class="panel" style="flex:none">
+    <ol class="steps">
+      <li><p>Печатаем учебный трафарет и твой эскиз.</p></li>
+      <li><p>Плоская синтетика: гель, прижать, снять. Чётко?</p></li>
+      <li><p>Специально много геля — смотрим, как «плывёт». Стираем, ставим правильно.</p></li>
+      <li><p>Объёмная форма: твой трафарет на изгиб.</p></li>
+      <li><p>Своя рука, без иглы: ставим, смотрим в зеркало, стираем.</p></li>
+    </ol>
+  </div>
+  <div class="blurstar"></div>
+</section>
+
+<section class="slide" aria-label="Линия по трафарету">
+  <span class="eyebrow">линия</span>
+  <h2>линия <em>по трафарету</em></h2>
+  <div class="grid g2">
+    <div class="panel">
+      <h3>Игла под толщину</h3>
+      <table class="tbl" style="width:100%;border-collapse:collapse;font-size:1.7cqw">
+        <tr><td style="padding:.6cqw 0;border-bottom:.1cqw solid #d5e6f5">Тонкие внутренние линии</td><td style="font-family:var(--cond);font-weight:700;text-align:right;border-bottom:.1cqw solid #d5e6f5">RL 3</td></tr>
+        <tr><td style="padding:.6cqw 0;border-bottom:.1cqw solid #d5e6f5">Основной контур</td><td style="font-family:var(--cond);font-weight:700;text-align:right;border-bottom:.1cqw solid #d5e6f5">RL 5–7</td></tr>
+        <tr><td style="padding:.6cqw 0">Толстый внешний контур</td><td style="font-family:var(--cond);font-weight:700;text-align:right">RL 7–9</td></tr>
+      </table>
+    </div>
+    <div class="panel">
+      <h3>Как вести</h3>
+      <ul>
+        <li>Начинай там, где рука <b>не ляжет на трафарет</b>: обычно снизу и с края.</li>
+        <li>Сначала длинные линии, потом детали.</li>
+        <li>Пигмент <b>промакивай</b>, не три.</li>
+      </ul>
+    </div>
+  </div>
+  <p class="warn">Трафарет — <b>ориентир, а не закон.</b> Линия трафарета кривая — ведёшь красивую.</p>
+</section>
+
+<section class="slide" aria-label="Практика 2">
+  <span class="eyebrow">практика 2</span>
+  <h2>линии по <em>трафарету</em></h2>
+  <div class="panel" style="flex:none">
+    <ol class="steps">
+      <li><p>Учебный трафарет: прямые и круги — RL 3, RL 5, RL 7. Сравни толщину.</p></li>
+      <li><p>Волны и спираль одной непрерывной линией, натяжение рядом с иглой.</p></li>
+      <li><p>Реши сама, откуда начать, чтобы не размазать трафарет.</p></li>
+      <li><p>Твой трафарет: обведи <b>один элемент</b>. Внешний контур толще, внутренний тоньше.</p></li>
+      <li><p>Протри и посмотри: ровность, толщина, не «поехал» ли трафарет.</p></li>
+    </ol>
+  </div>
+  <img class="sticker wink low" src="{{wink}}" alt="">
+  <div class="blurstar"></div>
+</section>
+
+<section class="slide" aria-label="Частые ошибки">
+  <span class="eyebrow">не так</span>
+  <h2>частые <em>ошибки</em></h2>
+  <div class="panel" style="flex:none">
+    <ul>
+      <li>Много геля → трафарет «плывёт». Тонкий слой.</li>
+      <li>Двигаешь трафарет, пока прижимаешь → двойные линии.</li>
+      <li>Начинаешь сразу → трафарет стирается. Дай высохнуть.</li>
+      <li>Трёшь салфеткой → промакивай.</li>
+      <li>Неестественная поза → тату «поедет».</li>
+      <li>Одна игла на всё → RL под толщину линии.</li>
+    </ul>
+  </div>
+  <div class="blurstar"></div>
+</section>
+
+<section class="slide hot" aria-label="Проверь себя и домашка">
+  <div class="drips"></div>
+  <img class="sticker wink" src="{{wink}}" alt="">
+  <h2 style="color:#fff;text-shadow:0 .3cqw 0 rgba(0,0,0,.18)">проверь себя и <em style="color:var(--ink)">домашка</em></h2>
+  <div class="grid g2">
+    <div class="panel">
+      <h3>Ответь без подсказок</h3>
+      <ol class="steps">
+        <li><p>Что печатаем в трафарет, а что нет?</p></li>
+        <li><p>Почему гель — тонким слоем и не пальцами?</p></li>
+        <li><p>Что делать с кривым трафаретом?</p></li>
+        <li><p>В какой позе ставим трафарет?</p></li>
+        <li><p>Откуда начинать линию, чтобы не размазать трафарет?</p></li>
+      </ol>
+    </div>
+    <div class="panel">
+      <h3>До следующего занятия</h3>
+      <ul>
+        <li>Доработай эскиз, если в трафарете что-то не сработало.</li>
+        <li>Подпиши на распечатке, какой иглой какую линию поведёшь.</li>
+        <li>Есть синтетика дома — прямые и круги RL 3 и RL 5.</li>
+      </ul>
+      <p class="fine">Дальше: урок 7 — полный контур твоего эскиза.</p>
+    </div>
+  </div>
+  <div class="foot"><span class="label wm" style="padding:.4cqw 1cqw"><img src="{{wordmark}}" alt="INK.QUISITION" style="height:2.2cqw;display:block"></span><span>урок 6 · трафарет и линии</span></div>
+</section>
+
+</div>
+</div>
+<nav class="bar" aria-label="Слайды">
+  <button id="prev" type="button" aria-label="Предыдущий слайд">←</button>
+  <output id="count" aria-live="polite">1 / 11</output>
+  <button id="next" type="button" aria-label="Следующий слайд">→</button>
+</nav>
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),i=0,out=document.getElementById('count');
+  function go(n){i=Math.max(0,Math.min(slides.length-1,n));slides.forEach(function(s,k){s.classList.toggle('on',k===i)});out.textContent=(i+1)+' / '+slides.length;try{history.replaceState(null,'','#s'+(i+1))}catch(e){}}
+  document.getElementById('prev').onclick=function(){go(i-1)};
+  document.getElementById('next').onclick=function(){go(i+1)};
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key===' '||e.key==='PageDown'){e.preventDefault();go(i+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(i-1)}});
+  var x0=null,st=document.getElementById('stage');
+  st.addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  st.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40)go(i+(dx<0?1:-1));x0=null});
+  st.addEventListener('click',function(e){var r=st.getBoundingClientRect();go(i+(e.clientX-r.left>r.width/3?1:-1))});
+  var m=/^#s(\d+)$/.exec(location.hash);go(m?parseInt(m[1],10)-1:0);
+})();
+</script>
